@@ -8,7 +8,7 @@ data "aws_vpc" "default" {
 ########################################################
 # Fetch Subnets in Default VPC
 ########################################################
-data "aws_subnets" "default" {
+data "aws_subnets" "default_vpc" {
   filter {
     name   = "vpc-id"
     values = [data.aws_vpc.default.id]
@@ -20,7 +20,7 @@ data "aws_subnets" "default" {
 ########################################################
 resource "aws_key_pair" "my_key" {
   key_name   = "terraform-key"
-  public_key = file("C:\\Users\\kasim\\.ssh\\id_rsa.pub")  # <-- Your actual .pub file path
+  public_key = file("C:\\Users\\kasim\\.ssh\\id_rsa.pub")  # Change path if needed
 }
 
 ########################################################
@@ -36,7 +36,7 @@ resource "aws_security_group" "my_sg" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["49.36.12.34/32"]  # <-- Replace with your actual public IP
+    cidr_blocks = ["103.45.67.89/32"]  # Replace with your public IP
   }
 
   ingress {
@@ -67,9 +67,19 @@ resource "aws_instance" "my_ec2" {
   instance_type          = "t2.micro"
   key_name               = aws_key_pair.my_key.key_name
   vpc_security_group_ids = [aws_security_group.my_sg.id]
-  subnet_id              = data.aws_subnets.default.ids[0]
+  subnet_id              = data.aws_subnets.default_vpc.ids[0]
+
+  # User Data: automatically install Apache
+  user_data = <<-EOF
+              #!/bin/bash
+              sudo apt update -y
+              sudo apt install apache2 -y
+              sudo systemctl start apache2
+              sudo systemctl enable apache2
+              echo "<h1>Welcome to Terraform EC2 Web Server</h1>" | sudo tee /var/www/html/index.html
+              EOF
 
   tags = {
-    Name = "Terraform-EC2"
+    Name = "Terraform-Web-EC2"
   }
 }

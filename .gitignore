@@ -1,8 +1,9 @@
-# Terraform files to ignore
+# Terraform folders/files
+.terraform/
 *.tfstate
 *.tfstate.*
-.terraform/
+.terraform.lock.hcl
 crash.log
 
-# SSH keys (important!)
+# SSH private keys
 id_rsa
