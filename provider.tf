@@ -1,5 +1,5 @@
 variable "region" {
-  description = "AWS region to deploy resources"
+  description = "AWS region where instances will be created"
   type        = string
   default     = "us-east-1"
 }
