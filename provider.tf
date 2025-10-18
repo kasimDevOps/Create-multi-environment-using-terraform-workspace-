@@ -1,3 +1,9 @@
+variable "region" {
+  description = "AWS region to deploy resources"
+  type        = string
+  default     = "us-east-1"
+}
+
 provider "aws" {
-  region = "us-east-1"  # Change region if needed
+  region = var.region
 }
