@@ -1,13 +1,19 @@
-variable "ami_id" {
-  description = "AMI ID for EC2"
-  default     = "ami-0c02fb55956c7d316"
+variable "environment" {
+  description = "Environment name (dev, stage, prod)"
+  type        = string
 }
 
-variable "instance_map" {
-  description = "Map of instance names and types"
-  default = {
-    "Dev-Server"     = "t2.micro"
-    "Stage-Server"   = "t2.micro"
-    "Prod-Server"    = "t2.small"
-  }
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+}
+
+variable "instance_count" {
+  description = "Number of EC2 instances"
+  type        = number
+}
+
+variable "tags" {
+  description = "Common tags for resources"
+  type        = map(string)
 }

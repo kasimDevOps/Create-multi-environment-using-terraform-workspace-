@@ -1,3 +1,9 @@
+output "instance_ids" {
+  description = "IDs of EC2 instances"
+  value       = aws_instance.web[*].id
+}
+
 output "instance_public_ips" {
-  value = { for name, instance in aws_instance.web : name => instance.public_ip }
+  description = "Public IPs of EC2 instances"
+  value       = aws_instance.web[*].public_ip
 }
