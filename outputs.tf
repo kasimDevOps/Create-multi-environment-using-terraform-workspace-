@@ -1,3 +1,3 @@
 output "instance_public_ips" {
-  value = aws_instance.web[*].public_ip
+  value = { for name, instance in aws_instance.web : name => instance.public_ip }
 }

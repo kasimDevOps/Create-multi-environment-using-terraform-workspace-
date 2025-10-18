@@ -1,8 +1,8 @@
 resource "aws_instance" "web" {
-  count         = var.instance_count
+  for_each      = var.instance_map
   ami           = var.ami_id
-  instance_type = var.instance_type
+  instance_type = each.value
   tags = {
-    Name = "WebServer-${count.index + 1}"
+    Name = each.key
   }
 }
