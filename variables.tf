@@ -1,19 +1,11 @@
-variable "environment" {
-  description = "Environment name (dev, stage, prod)"
-  type        = string
-}
-
 variable "instance_type" {
-  description = "EC2 instance type"
+  description = "EC2 instance type per environment"
   type        = string
+  default     = "t2.micro"
 }
 
 variable "instance_count" {
-  description = "Number of EC2 instances"
+  description = "Number of EC2 instances per environment"
   type        = number
-}
-
-variable "tags" {
-  description = "Common tags for resources"
-  type        = map(string)
+  default     = 1
 }

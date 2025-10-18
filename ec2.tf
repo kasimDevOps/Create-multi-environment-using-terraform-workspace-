@@ -9,7 +9,7 @@ data "aws_ami" "amazon_linux" {
   }
 }
 
-# Create EC2 instances
+# Create EC2 instances using COUNT
 resource "aws_instance" "web" {
   count         = var.instance_count
   ami           = data.aws_ami.amazon_linux.id
@@ -21,11 +21,11 @@ resource "aws_instance" "web" {
               yum install -y httpd
               systemctl enable httpd
               systemctl start httpd
-              echo "Hello from ${var.environment}-${count.index + 1}" > /var/www/html/index.html
+              echo "Hello from ${terraform.workspace}-${count.index + 1}" > /var/www/html/index.html
               EOF
 
-  tags = merge(var.tags, {
-    Name = "${var.environment}-web-${count.index + 1}"
-    Env  = var.environment
-  })
+  tags = {
+    Name = "${terraform.workspace}-web-${count.index + 1}"
+    Env  = terraform.workspace
+  }
 }
